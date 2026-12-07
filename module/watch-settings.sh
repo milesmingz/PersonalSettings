@@ -7,11 +7,6 @@ fallback_interval=600
 
 . "$module_dir/rules.sh" || exit 1
 
-module_enabled() {
-    [ -f "$module_dir/module.prop" ] &&
-        [ ! -e "$module_dir/disable" ] && [ ! -e "$module_dir/remove" ]
-}
-
 process_events() {
     local watcher_pid tab events directory filename
     local uptime now next_check=0

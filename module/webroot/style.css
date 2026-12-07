@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light dark;
+  --background: #f4f7fa;
+  --surface: #fff;
+  --text: #172334;
+  --secondary: #4b5c71;
+  --border: #d7e0eb;
+  --accent: #245fb2;
+  --track: #68778c;
+  --thumb: #fff;
+  --checked-thumb: #fff;
+  --error: #a12d32;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121820;
+    --surface: #1b2430;
+    --text: #eaf0f8;
+    --secondary: #b4c1d3;
+    --border: #354458;
+    --accent: #9bc5ff;
+    --track: #53637a;
+    --thumb: #dce8fa;
+    --checked-thumb: #182238;
+    --error: #ffb4aa;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.setting-copy { flex: 1; }
+.setting-title { display: block; font-weight: 600; }
+.setting-description { display: block; margin-top: 4px; }
+
+.setting-description, [role="status"] {
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+input[role="switch"] {
+  appearance: none;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 28px;
+  padding: 4px;
+  margin: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--track);
+  cursor: inherit;
+}
+
+input[role="switch"]::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: var(--thumb);
+  border-radius: 50%;
+}
+
+input[role="switch"]:checked { background: var(--accent); }
+input[role="switch"]:checked::before {
+  background: var(--checked-thumb);
+  transform: translateX(20px);
+}
+input[role="switch"]:disabled { opacity: .55; }
+input[role="switch"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+[role="status"] { margin: 8px 16px 0; }
+[role="status"][data-error] { color: var(--error); }
+#warning-setting { margin-top: 20px; }
+
+button {
+  margin: 12px 16px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .55; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

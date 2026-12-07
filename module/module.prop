@@ -1,6 +1,6 @@
 id=personal_settings
 name=手机个性化设置
-version=v0.1.1
-versionCode=2
+version=v0.3.0
+versionCode=4
 author=Local
-description=开发者选项关闭时恢复欧路取词所需的通知显示设置。
+description=通过模块界面管理取词通知和小米危险确认弹窗。
