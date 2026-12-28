@@ -30,6 +30,7 @@ public final class PersonalSettingsHook implements IXposedHookLoadPackage {
         }
         if ("android".equals(loadPackage.packageName)) {
             hookPeriodicAuth(loadPackage.classLoader);
+            MirrorScreenOff.install(loadPackage.classLoader);
             return;
         }
         if (SETTINGS_PACKAGE.equals(loadPackage.packageName)) {

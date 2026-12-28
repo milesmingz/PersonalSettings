@@ -42,6 +42,7 @@ public final class SettingsActivity extends Activity {
     private Switch periodicAuthSwitch;
     private Switch usbTimeoutSwitch;
     private Switch timeoutOptionsSwitch;
+    private Switch mirrorScreenSwitch;
     private Switch clockGestureSwitch;
     private RadioGroup durationOptions;
     private Switch hideIconSwitch;
@@ -86,6 +87,9 @@ public final class SettingsActivity extends Activity {
 
         section(content, "锁屏与息屏");
         LinearLayout lock = card(content);
+        mirrorScreenSwitch = addFeatureSwitch(lock, Feature.MIRROR_SCREEN_OFF,
+                "妙享桌面息屏共享（实验）", "共享时短按电源键直接进入小米原生投屏息屏模式，手机保持解锁。再按一次唤醒。要锁屏请先结束共享或关闭此开关。需勾选「系统框架」并重启。");
+        divider(lock);
         timeoutOptionsSwitch = addFeatureSwitch(lock, Feature.LOCK_TIMEOUT_OPTIONS,
                 "扩展自动息屏时间", "在系统「设置 → 锁屏」中增加 30 分钟和永不。更改后重新进入锁屏设置页生效。");
         divider(lock);
@@ -341,8 +345,10 @@ public final class SettingsActivity extends Activity {
             boolean warningSupported = warningSupported();
             notificationSwitch.setChecked(Feature.SHOW_NOTIFICATIONS.isEnabled(getContentResolver()));
             timeoutOptionsSwitch.setChecked(Feature.LOCK_TIMEOUT_OPTIONS.isEnabled(getContentResolver()));
+            mirrorScreenSwitch.setChecked(Feature.MIRROR_SCREEN_OFF.isEnabled(getContentResolver()));
             clockGestureSwitch.setChecked(Feature.CLOCK_DOUBLE_TAP.isEnabled(getContentResolver()));
             timeoutOptionsSwitch.setEnabled(true);
+            mirrorScreenSwitch.setEnabled(true);
             clockGestureSwitch.setEnabled(true);
             warningSwitches.forEach((feature, toggle) -> {
                 toggle.setChecked(feature.isEnabled(getContentResolver()));
@@ -376,6 +382,7 @@ public final class SettingsActivity extends Activity {
         } catch (RuntimeException error) {
             notificationSwitch.setEnabled(false);
             timeoutOptionsSwitch.setEnabled(false);
+            mirrorScreenSwitch.setEnabled(false);
             clockGestureSwitch.setEnabled(false);
             warningSwitches.values().forEach(toggle -> toggle.setEnabled(false));
             periodicAuthSwitch.setEnabled(false);
@@ -427,6 +434,7 @@ public final class SettingsActivity extends Activity {
     private void setActionsClickable(boolean clickable) {
         notificationSwitch.setClickable(clickable);
         timeoutOptionsSwitch.setClickable(clickable);
+        mirrorScreenSwitch.setClickable(clickable);
         clockGestureSwitch.setClickable(clickable);
         warningSwitches.values().forEach(toggle -> toggle.setClickable(clickable));
         periodicAuthSwitch.setClickable(clickable);

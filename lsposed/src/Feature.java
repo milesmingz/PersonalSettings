@@ -7,6 +7,7 @@ enum Feature {
     SHOW_NOTIFICATIONS("personal_settings_show_screen_share_notifications"),
     USB_TIMEOUT("personal_settings_usb_timeout"),
     LOCK_TIMEOUT_OPTIONS("personal_settings_lock_timeout_options"),
+    MIRROR_SCREEN_OFF("personal_settings_mirror_screen_off"),
     CLOCK_DOUBLE_TAP("personal_settings_clock_double_tap"),
     USB_DEBUG("miui_open_debug", "USB 调试"),
     USB_SECURITY("adb_input", "USB 调试（安全设置）三步确认"),

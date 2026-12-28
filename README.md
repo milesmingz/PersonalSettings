@@ -2,7 +2,7 @@
 
 适用于小米澎湃 OS 的 LSPosed 模块。可调整屏幕共享防护、状态栏时钟、自动息屏时间和系统风险提示。
 
-[下载 v0.10.2 APK](https://github.com/milesmingz/PersonalSettings/releases/download/v0.10.2/PersonalSettings-LSPosed-v0.10.2.apk) · [更新记录](https://github.com/milesmingz/PersonalSettings/releases) · [反馈问题](https://github.com/milesmingz/PersonalSettings/issues)
+[下载 v0.11.2 APK](https://github.com/milesmingz/PersonalSettings/releases/download/v0.11.2/PersonalSettings-LSPosed-v0.11.2.apk) · [更新记录](https://github.com/milesmingz/PersonalSettings/releases) · [反馈问题](https://github.com/milesmingz/PersonalSettings/issues)
 
 ## 兼容性
 
@@ -29,7 +29,7 @@ APK 最低安装版本为 Android 9（API 28）。模块依赖小米系统组件
 | 设置 | `com.android.settings` | 屏幕共享防护、扩展自动息屏选项 |
 | 安全服务 | `com.miui.securitycenter` | 9 项独立的风险确认开关 |
 | 系统界面 | `com.android.systemui` | 双击时钟、USB 调试期间调整自动息屏时间 |
-| 系统框架 | `android` | 主用户的 72 小时锁屏密码验证 |
+| 系统框架 | `android` | 妙享桌面息屏共享、主用户的 72 小时锁屏密码验证 |
 
 ## 使用说明
 
@@ -42,6 +42,7 @@ APK 最低安装版本为 Android 9（API 28）。模块依赖小米系统组件
 
 | 选项 | 行为 |
 | --- | --- |
+| 妙享桌面息屏共享（实验） | 默认关闭，仅适配小米 17 Pro（pandora，Android 17）。解锁并连接妙享桌面后，短按电源键立即进入小米原生投屏息屏模式，再按一次唤醒。**息屏期间手机保持解锁**，需要锁屏时请先结束共享或关闭此开关。 |
 | 扩展自动息屏时间 | 默认开启。在系统「设置 → 锁屏 → 自动锁屏」（英文界面为 Sleep）中增加 30 分钟和永不。更改后重新进入该页面。 |
 | USB 调试时调整自动锁屏时间 | USB 数据连接启用 ADB 后，将系统息屏时间临时调整为 10 分钟、30 分钟或永不。默认选择 30 分钟，拔线或关闭开关后恢复连接前的值。普通充电和无线调试不会单独触发。 |
 | 取消每 72 小时的密码验证 | 仅针对主用户的周期验证。重启后仍需输入密码。关闭此项后用密码解锁一次可恢复计时。 |
@@ -73,6 +74,6 @@ APK 最低安装版本为 Android 9（API 28）。模块依赖小米系统组件
 python build_warning_hook.py --standalone --android-sdk "path/to/android-sdk" --java-home "path/to/jdk-17" --xposed-api "path/to/api-82.jar"
 ```
 
-输出文件为 `PersonalSettings-LSPosed-v0.10.2.apk`。首次本地构建会在 `.build/warning-hook.p12` 生成签名密钥。覆盖安装要求 APK 的签名一致，请妥善保存自己的构建密钥。
+输出文件为 `PersonalSettings-LSPosed-v0.11.2.apk`。首次本地构建会在 `.build/warning-hook.p12` 生成签名密钥。覆盖安装要求 APK 的签名一致，请妥善保存自己的构建密钥。
 
 `lsposed/` 包含独立版界面和设置 Hook。`warning-hook/` 包含与旧版共用的安全服务 Hook。`module/` 和 `build.py` 保留用于构建历史 KernelSU ZIP 版。
